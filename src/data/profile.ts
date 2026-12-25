@@ -14,7 +14,7 @@ export const intro = {
    * 一行紹介。
    */
   tagline: 'まだ何者でもない、ような気がしつつもいろいろと。',
-  taglineSub: 'AIでアプリ開発の一方でプログラミング学習。その他、ブログ、イラスト、動画なども。',
+  taglineSub: 'ブログ、イラスト、動画など。',
 
   /*
    * アイコン画像。
@@ -28,59 +28,6 @@ export const intro = {
  */
 export const now: { text: string; note?: string }[] = [
   { text: 'ブログを書き続けている', note: '4年目、約300記事' },
-  { text: 'AIでのアプリ開発', note: '「家主の帳面」「daifuku」「leaves」など' },
-];
-
-/*
- * つくったもの。このサイトで一番見せたいところ。
- *
- * 各アプリの OGP 画像をそのまま並べる。3 枚が同じ書式で揃うので、
- * 「作品が 3 つある」ではなく「つくり方が一貫している」に見える。
- * 単体で置くより並べたときの効果が大きい、というのがこの見せ方の理由。
- *
- * 説明文は持たせない。タグラインも技術スタックも OGP 画像の中に
- * 描いてあるので、下に書くと二重になる。カード自体をデモへのリンクにして、
- * テキストは作品名と導線だけに絞る。
- *
- * 並び順は背景色が濃い→淡い→濃いになるようにしてある。同じ濃さが
- * 続くと 3 枚が一枚の塊に見えて、境目が分からなくなる。
- */
-type App = {
-  name: string;
-  /** public/works/ に置いた OGP 画像。デモ側と同じもの */
-  image: string;
-  /** 画像が出ないときに何のアプリか分かる文。画像内のタグラインと揃える */
-  alt: string;
-  demo: string;
-  /*
-   * ソースコード。まだ public にしていないものは書かない。
-   * 404 になるリンクを出すくらいならデモだけ出すほうがいい。
-   */
-  repo?: string;
-};
-
-export const apps: App[] = [
-  {
-    name: '家主の帳面',
-    image: '/works/chomen.png',
-    alt: '家主の帳面 — 賃貸物件の入居者・修繕管理アプリ',
-    demo: 'https://chomen-demo.kazuki.page/',
-    repo: 'https://github.com/kazuki-page/chomen',
-  },
-  {
-    name: 'daifuku',
-    image: '/works/daifuku.png',
-    alt: 'daifuku — 入出金と資産残高を切り離して記録する家計簿',
-    demo: 'https://daifuku-demo.kazuki.page/',
-    repo: 'https://github.com/kazuki-page/daifuku'
-  },
-  {
-    name: 'leaves',
-    image: '/works/leaves.png',
-    alt: 'leaves — メモを貯めて、見返して、AI に渡すツール',
-    demo: 'https://leaves-demo.kazuki.page/',
-    // repo: 'https://github.com/kazuki-page/leaves',  // public 化したら開ける
-  },
 ];
 
 /*
@@ -142,4 +89,4 @@ export const contact = {
  * 「生きているサイト」であることを示す記号として置いている。
  * 内容を直したらここも直すこと。
  */
-export const updatedAt = '2026-08-23';
+export const updatedAt = '2026-12-25';
