@@ -21,6 +21,28 @@ export type BlogPost = {
   routine: boolean;
 };
 
+const XML_ENTITIES: Readonly<Record<string, string>> = {
+  amp: '&',
+  apos: "'",
+  gt: '>',
+  lt: '<',
+  quot: '"',
+};
+
+function decodeTitle(title: string): string {
+  const cdata = title.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/)?.[1];
+  if (cdata !== undefined) return cdata.trim();
+
+  return title.replace(/&(amp|apos|gt|lt|quot|#\d+|#x[\da-fA-F]+);/g, (reference, entity: string) => {
+    if (!entity.startsWith('#')) return XML_ENTITIES[entity];
+
+    const codePoint = entity.startsWith('#x') ? Number.parseInt(entity.slice(2), 16) : Number(entity.slice(1));
+    if (codePoint > 0x10ffff || (codePoint >= 0xd800 && codePoint <= 0xdfff)) return reference;
+
+    return String.fromCodePoint(codePoint);
+  }).trim();
+}
+
 /**
  * RSS の <item> から必要なものだけを取り出す。
  *
@@ -31,8 +53,7 @@ function parseFeed(xml: string): BlogPost[] {
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
 
   return items.flatMap((item) => {
-    // タイトルは CDATA で囲まれている場合とそうでない場合がある
-    const title = item.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/)?.[1];
+    const title = item.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const url = item.match(/<link>([\s\S]*?)<\/link>/)?.[1];
     const pubDate = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1];
 
@@ -44,7 +65,7 @@ function parseFeed(xml: string): BlogPost[] {
     const categories = [...item.matchAll(/<category>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/category>/g)]
       .map((m) => m[1].trim());
 
-    return [{ title: title.trim(), url: url.trim(), date, routine: categories.includes(ROUTINE_CATEGORY) }];
+    return [{ title: decodeTitle(title), url: url.trim(), date, routine: categories.includes(ROUTINE_CATEGORY) }];
   });
 }
 
