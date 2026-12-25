@@ -48,8 +48,6 @@ export const blog = {
 /*
  * そのほかの活動。
  *
- * かつては「つくっているもの」の中で各媒体 2 件ずつ実物を並べていたが、
- * アプリを主役に据えた時点で、ここまで同じ密度で見せる必要がなくなった。
  * この 2 つは「やっている」ことが伝わればよく、中身は現地で見てもらう。
  */
 export const otherLinks: { label: string; url: string; note: string }[] = [

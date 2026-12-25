@@ -5,16 +5,15 @@
  * セクションの順番そのものに役割がある：
  *   ①hero  10 秒で判断する層。ここで X を出し、戻らずフォローできるようにする
  *   ②now   進行中のもの。「応援したくなる」はここに向く
- *   ③apps  つくったもの。実物が 3 つ並ぶ、このサイトで一番強いところ
- *   ④blog  何が流れてくるかの予測材料。更新が生きていることも示す
- *   ⑤other YouTube と pixiv。存在が伝わればよく、中身は現地で見てもらう
- *   ⑥history 盛らない事実。誠実さと、就活で見られたときの担保
- *   ⑦contact + 最終更新日
+ *   ③blog  何が流れてくるかの予測材料。更新が生きていることも示す
+ *   ④other YouTube と pixiv。存在が伝わればよく、中身は現地で見てもらう
+ *   ⑤history 盛らない事実。誠実さと、就活で見られたときの担保
+ *   ⑥contact + 最終更新日
  *
  * 順番を入れ替えるときは、上の意図ごと考え直すこと。
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { intro, now, apps, blog, otherLinks, history, primaryLink, contact, updatedAt } from '../data/profile';
+import { intro, now, blog, otherLinks, history, primaryLink, contact, updatedAt } from '../data/profile';
 import { getLatestPosts } from '../lib/blog-posts';
 
 const posts = await getLatestPosts(blog.limit, blog.maxRoutine);
@@ -67,32 +66,6 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
         ))
       }
     </ul>
-  </section>
-
-  <section>
-    <h2>つくったもの</h2>
-    {
-      apps.map((app) => (
-        <article class="app">
-          {/*
-            カード全体がデモへのリンク。作品名だけを小さくリンクにするより、
-            「押せば動くものが見られる」が迷いなく伝わる。
-          */}
-          <a class="shot" href={app.demo} rel="noopener noreferrer">
-            <img src={app.image} alt={app.alt} width="1200" height="630" loading="lazy" />
-          </a>
-
-          <div class="app-foot">
-            <h3>{app.name}</h3>
-            <p class="app-links">
-              <a href={app.demo} rel="noopener noreferrer">デモを見る</a>
-              {/* public にしていないものは repo を持たせていない。404 を出さない */}
-              {app.repo && <a href={app.repo} rel="noopener noreferrer">コード</a>}
-            </p>
-          </div>
-        </article>
-      ))
-    }
   </section>
 
   {/*
@@ -179,12 +152,6 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     inset-inline: 0.65rem;
     bottom: 0;
     border-bottom: 1px solid var(--border);
-  }
-
-  h3 {
-    font-size: 0.95rem;
-    color: var(--muted);
-    margin-block: 2rem 0.75rem;
   }
 
   /* --- ①hero ------------------------------------------------------- */
@@ -286,71 +253,7 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     background: var(--stripe-yellow);
   }
 
-  /* --- ③apps -------------------------------------------------------- */
-
-  /*
-   * 各アプリの OGP 画像をそのまま並べる。
-   * 画像の中にタグラインも技術スタックも入っているので、下に足すのは
-   * 作品名と導線だけでいい。説明文を書くと画像と二重になる。
-   */
-  .app {
-    margin-block: 2rem;
-  }
-
-  .shot {
-    display: block;
-    border-radius: 10px;
-    overflow: hidden;
-    /* 淡い背景の画像（daifuku）が地の白に溶けないよう縁を引く */
-    border: 1px solid var(--border);
-  }
-
-  .shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    /*
-     * 1200×630 をそのまま出すと 1 枚 336px、3 枚で 1000px を超えて
-     * 1 ページものとしては重い。3 枚とも上下に 1 割ほど余白があるので、
-     * そこだけ削って中身（ロゴも UI モックも）は残す。
-     */
-    aspect-ratio: 1200 / 500;
-    object-fit: cover;
-  }
-
-  .shot:hover {
-    border-color: var(--accent);
-  }
-
-  .app-foot {
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-top: 0.6rem;
-  }
-
-  .app-foot h3 {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--text);
-  }
-
-  /* 導線は作品名より一段弱く。押す先が 2 つあっても迷わない程度に小さく */
-  .app-links {
-    margin: 0;
-    display: flex;
-    gap: 1rem;
-    font-size: 0.8rem;
-    flex: none;
-  }
-
-  .app-links a::after {
-    /* 別の場所へ出ることを示す。外部リンクであることの合図 */
-    content: ' ↗';
-  }
-
-  /* --- ④blog -------------------------------------------------------- */
+  /* --- ③blog -------------------------------------------------------- */
 
   .entries li {
     margin-block: 0.75rem;
@@ -370,11 +273,10 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     font-size: 0.8rem;
   }
 
-  /* --- ⑤other ------------------------------------------------------- */
+  /* --- ④other ------------------------------------------------------- */
 
   /*
    * ここは「やっている」ことが伝わればよい。
-   * アプリと同じ密度で見せると、何を見てほしいのかがぼやける。
    */
   .other li {
     display: flex;
@@ -389,7 +291,7 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     font-size: 0.8rem;
   }
 
-  /* --- ④history ----------------------------------------------------- */
+  /* --- ⑤history ----------------------------------------------------- */
 
   .history li {
     display: flex;
@@ -405,7 +307,7 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     font-size: 0.85rem;
   }
 
-  /* --- ⑤contact ----------------------------------------------------- */
+  /* --- ⑥contact ----------------------------------------------------- */
 
   .updated {
     margin-block: 2rem 0;
