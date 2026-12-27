@@ -78,7 +78,7 @@ export const primaryLink = {
 };
 
 export const contact = {
-  text: 'ご連絡は X のダイレクトメッセージへ。',
+  text: 'ご連絡は X のダイレクトメッセージへ',
   marshmallow: {
     text: '匿名のご意見、ご感想などございましたらマシュマロへ',
     label: 'マシュマロ',
