@@ -49,7 +49,7 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
       「次にしてほしいこと」がここだと迷わず分かる。
     */}
     <a class="cta" href={primaryLink.url} rel="me noopener noreferrer">
-      {primaryLink.label} をフォロー
+      {primaryLink.label}
     </a>
     <p class="cta-note">{primaryLink.description}</p>
   </section>
@@ -126,7 +126,11 @@ const dateFormatter = new Intl.DateTimeFormat('ja-JP', {
     <h2>連絡</h2>
     <p>
       {contact.text}<br />
-      <a href={contact.url} rel="noopener noreferrer">{contact.url}</a>
+      <a href={primaryLink.url} rel="noopener noreferrer">{primaryLink.label}</a>
+    </p>
+    <p>
+      {contact.marshmallow.text}<br />
+      <a href={contact.marshmallow.url} rel="noopener noreferrer">{contact.marshmallow.label}</a>
     </p>
     {/* 「生きているサイト」であることを示す一行。誠実さの伝達効率が高い */}
     <p class="updated">最終更新：{updatedAt}</p>

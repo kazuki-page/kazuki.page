@@ -51,7 +51,7 @@ export const blog = {
  * この 2 つは「やっている」ことが伝わればよく、中身は現地で見てもらう。
  */
 export const otherLinks: { label: string; url: string; note: string }[] = [
-  { label: 'YouTube', url: 'https://www.youtube.com/@kazuki-page', note: '歌ってみた、ゲーム実況' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@kazuki-page', note: 'ゲーム実況など' },
   { label: 'pixiv', url: 'https://www.pixiv.net/users/92910523', note: 'イラスト' },
 ];
 
@@ -72,14 +72,18 @@ export const history: { year: string; text: string }[] = [
  * 各媒体へは「つくっているもの」の見出しから行ける。
  */
 export const primaryLink = {
-  label: 'X (@kazuki_page)',
+  label: 'X (@kazuki=page)',
   url: 'https://x.com/kazuki_page',
   description: '活動報告、つぶやきなど。だいたいはここで観測可能。',
 };
 
 export const contact = {
   text: 'ご連絡は X のダイレクトメッセージへ。',
-  url: 'https://x.com/kazuki_page',
+  marshmallow: {
+    text: '匿名のご意見、ご感想などございましたらマシュマロへ',
+    label: 'マシュマロ',
+    url: 'https://marshmallow-qa.com/j83s02kopqxc01d?t=9uoHCz&utm_medium=url_text&utm_source=promotion',
+  },
 };
 
 /*
@@ -87,4 +91,4 @@ export const contact = {
  * 「生きているサイト」であることを示す記号として置いている。
  * 内容を直したらここも直すこと。
  */
-export const updatedAt = '2026-12-25';
+export const updatedAt = '2026-12-27';
